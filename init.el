@@ -7,7 +7,7 @@
 (require 'package)
 (add-to-list 'package-archives
              '("melpa" . "https://melpa.org/packages/") t)
-(package-initialize)
+;; no (package-initialize): Emacs 27+ already activates packages before init
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
@@ -169,6 +169,8 @@
 (add-hook 'c-mode-hook 'eglot-ensure)
 (add-hook 'c++-mode-hook 'eglot-ensure)
 ;;(add-hook 'rust-mode-hook 'eglot-ensure)
+;; rustic: use eglot (like other languages) instead of loading lsp-mode
+(setq rustic-lsp-client 'eglot)
 
 ;;(with-eval-after-load 'eglot
 ;;   (add-to-list 'eglot-server-programs
