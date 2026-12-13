@@ -48,6 +48,7 @@
 (defun my/tty-use-terminal-bg (&optional frame)
   (unless (display-graphic-p frame)
     (set-face-background 'default "unspecified-bg" frame)))
+(my/tty-use-terminal-bg)   ; apply right away so there's no dark flash at startup
 (add-hook 'window-setup-hook #'my/tty-use-terminal-bg)
 (add-hook 'after-make-frame-functions #'my/tty-use-terminal-bg)
 
@@ -148,7 +149,10 @@
 
 ;;(require 'dap-dlv-go)
 
-(server-start)
+;; start a server unless one is already running (e.g. an `emacs --daemon')
+(require 'server)
+(unless (server-running-p)
+  (server-start))
 
 ;;(ivy-mode 1)
 ;;(counsel-mode 1)
